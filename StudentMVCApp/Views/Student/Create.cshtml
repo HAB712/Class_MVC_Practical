@@ -1,0 +1,69 @@
+﻿@model StudentMVCApp.Models.StudentValidate
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration | Academic Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="~/css/form.css" rel="stylesheet" />
+  
+</head>
+<body>
+
+    <div class="form-container">
+        <div class="form-header">
+            <i class="fas fa-graduation-cap"></i>
+            <div>
+                <h2>Student Registration</h2>
+                <div class="form-subtitle">Complete your academic profile</div>
+            </div>
+        </div>
+
+        <form asp-controller="Student" asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="validation-summary"></div>
+
+            <div class="form-group">
+                <label asp-for="Name">Full Name</label>
+                <div class="input-container">
+                    <i class="fas fa-user"></i>
+                    <input asp-for="Name" type="text" placeholder="Enter your full name" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">Email Address</label>
+                <div class="input-container">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" asp-for="Email" placeholder="student@example.edu" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Age">Age</label>
+                <div class="input-container">
+                    <i class="fas fa-calendar-alt"></i>
+                    <input type="number" placeholder="Enter your age" asp-for="Age" min="16" max="100" />
+                </div>
+            </div>
+
+            <button type="submit">
+                <i class="fas fa-paper-plane"></i>
+                Register Student
+            </button>
+        </form>
+
+        <div class="form-footer">
+            Need assistance? <a href="#">Contact Academic Services</a>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+</body>
+</html>
